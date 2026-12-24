@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+html { -webkit-text-size-adjust: 100%; background: #020617; }
+body {
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  padding: var(--safe-top) env(safe-area-inset-right, 0px) var(--safe-bottom) env(safe-area-inset-left, 0px);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: var(--safe-top); background: #061E4A; z-index: 40; }
+button:not(:disabled), label { cursor: pointer; }
+header { top: var(--safe-top) !important; }
+.modal { overflow-y: auto; align-items: safe center; padding-top: calc(1rem + var(--safe-top)); padding-bottom: calc(1rem + var(--safe-bottom)); }
+.modal > div { flex-shrink: 0; }
+.view-bill { display: none; }
+
+@media (max-width: 1023px) {
+  .bill-panel { position: static !important; }
+}
+
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; }
+  header { position: static !important; }
+  main { padding-bottom: 9rem !important; }
+  header nav {
+    position: fixed; left: 0; right: 0; bottom: 0; margin: 0 !important; gap: 0 !important;
+    padding: 4px 2px calc(4px + var(--safe-bottom)) !important;
+    background: #061E4A; z-index: 30; overflow: visible;
+  }
+  header nav button {
+    position: relative; flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center;
+    gap: 2px; padding: 6px 2px; font-size: 10px; white-space: normal; line-height: 1.15; text-align: center;
+  }
+  header nav button > span { position: absolute; top: 0; right: 4px; padding: 0 5px; font-size: 9px; }
+  header nav button > span.money { display: none; }
+  .view-bill { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(68px + var(--safe-bottom)); z-index: 20; }
+  .toast { top: calc(12px + var(--safe-top)); bottom: auto !important; left: 12px; right: 12px !important; }
+
+  /* Tables become stacked cards so nothing scrolls sideways */
+  table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+  table.cards thead { display: none; }
+  table.cards tr { padding: 8px 0; }
+  table.cards td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 14px !important; text-align: right; white-space: normal; }
+  table.cards td::before { content: attr(data-label); flex-shrink: 0; font-size: 10px; text-transform: uppercase; color: #94a3b8; }
+  table.cards td > div.inline-flex { flex-wrap: wrap; justify-content: flex-end; }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  .receipt, .receipt * { visibility: visible; }
+  .receipt { position: absolute; top: 0; left: 0; box-shadow: none; }
+  .receipt .no-print { display: none; }
+}
